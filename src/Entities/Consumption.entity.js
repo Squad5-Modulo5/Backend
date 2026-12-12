@@ -70,6 +70,12 @@ ConsumptionEntity.belongsTo(ProductEntity, {
     as: 'product' // Opcional: nome do relacionamento
 });
 
+// Um produto tem vários consumos (usado para listar os aparelhos com o consumo)
+ProductEntity.hasMany(ConsumptionEntity, {
+    foreignKey: 'id_Product',
+    as: 'consumptions'
+});
+
 // Sincronização automática
 (async () => {
     try {
