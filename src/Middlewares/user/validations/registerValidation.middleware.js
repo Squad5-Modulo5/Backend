@@ -34,6 +34,6 @@ export const registerUserValidator = [
         .isEmpty()
         .isLength({ min: 6 })
         .withMessage("O tamanho mínimo da senha é de 6 caracteres")
-        .matches(/^(?=.*[a-z])(?=.*[A-F])(?=.*\d)[a-zA-Z\d]{6,}$/)
+        .matches(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)\S{6,}$/)
         .withMessage("A senha deve conter letras maiúsculas, minúsculas e números"),
 ];
